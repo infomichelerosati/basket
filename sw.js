@@ -1,8 +1,10 @@
-const CACHE_NAME = 'dunk-master-v1.4.0';
+const CACHE_NAME = 'dunk-master-v1.5.0';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
     './css/style.css',
+    './fonts/outfit.css',
+    './vendor/supabase.min.js',
     './js/game.js',
     './js/leaderboard.js',
     './js/audio.js',

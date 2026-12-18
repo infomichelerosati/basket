@@ -14,11 +14,7 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="css/style.css">
-
-    <!-- Fonts (Optional, preconnect) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./fonts/outfit.css">
 </head>
 
 <body>
@@ -46,6 +42,7 @@
         <button id="open-leaderboard-btn" class="overlay-btn secondary-btn"
             style="margin-top: 15px; font-size: 16px;">CLASSIFICA 🏆</button>
         <button id="install-btn" class="install-btn">INSTALLA APP</button>
+        <button type="button" id="openPrivacyBtn" style="margin-top:14px;background:none;border:none;color:rgba(255,255,255,0.65);font-size:12px;text-decoration:underline;cursor:pointer;">Privacy &amp; Note Legali</button>
     </div>
 
     <!-- Game Over Screen -->
@@ -74,13 +71,54 @@
     <!-- Game Canvas -->
     <canvas id="gameCanvas"></canvas>
 
+    <!-- Privacy Modal -->
+    <div id="privacyModal" style="display:none;position:fixed;inset:0;background:rgba(11,14,20,0.85);backdrop-filter:blur(4px);z-index:9999;align-items:center;justify-content:center;padding:16px;" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+        <div style="background:#161b24;color:#f1f5f9;border:1px solid rgba(255,255,255,0.16);border-radius:16px;max-width:460px;width:100%;max-height:85vh;display:flex;flex-direction:column;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.6);font-family:'Outfit',sans-serif;">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:10px;margin-bottom:12px;">
+                <h2 id="privacyModalTitle" style="margin:0;font-size:17px;font-weight:700;">Privacy &amp; Note Legali</h2>
+                <button type="button" id="closePrivacyIconBtn" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;" aria-label="Chiudi">✕</button>
+            </div>
+            <div style="overflow-y:auto;font-size:12.5px;line-height:1.55;color:#cbd5e1;padding-right:4px;">
+                <p style="margin:0 0 10px;"><strong>1. Titolare e Natura del Progetto (Art. 13 GDPR):</strong> <em>Dunk Shot Master</em> è un gioco web <strong>100% gratuito, senza pubblicità e senza fini di lucro</strong>, realizzato da <strong>Michele Rosati</strong>. Contatto: <a id="privacyEmailLink" href="#" style="color:#60a5fa;text-decoration:underline;">caricamento...</a>.</p>
+                <p style="margin:0 0 10px;"><strong>2. Classifica Pubblica (Supabase Cloud):</strong> Il gioco non richiede registrazione. Solo se scegli volontariamente di salvare un punteggio nella classifica online, vengono inviati a <strong>Supabase Cloud</strong> (<code>dunk_master_scores</code>) il nickname inserito e il punteggio. <strong>Usa esclusivamente un nickname di fantasia</strong> (non inserire nome/cognome reali o email).</p>
+                <p style="margin:0 0 10px;"><strong>3. Archiviazione Locale sul Tuo Dispositivo:</strong> Il record personale (<code>dunk_hs</code>), l'audio muto (<code>dunk_muted</code>), l'ultimo nickname usato (<code>dunk_player_name</code>), la versione (<code>dunk_version</code>) e la cache offline PWA restano salvati esclusivamente sul tuo dispositivo. Nessun cookie di profilazione, analytics o font/CDN esterni (Outfit e Supabase JS sono ospitati localmente).</p>
+                <p style="margin:0 0 10px;"><strong>4. Hosting Statico:</strong> I file statici sono serviti tramite <strong>GitHub Pages</strong> (GitHub/Microsoft).</p>
+                <p style="margin:0;"><strong>5. Diritti e Note Legali (Artt. 15–22 GDPR):</strong> Puoi azzerare i dati locali con il pulsante qui sotto, chiedere la rimozione di un punteggio dalla classifica scrivendo al Titolare o proporre reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;text-decoration:underline;">Garante Privacy</a>. Gioco fornito così com'è (<em>as-is</em>).</p>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.12);">
+                <button type="button" id="resetLocalBtn" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(239,68,68,0.5);background:rgba(239,68,68,0.18);color:#fecaca;font-size:12px;font-weight:700;cursor:pointer;">🗑️ Azzera dati locali</button>
+                <button type="button" id="closePrivacyBtn" style="padding:10px 18px;border-radius:10px;border:none;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:700;cursor:pointer;">Chiudi</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts -->
-    <!-- Supabase CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./vendor/supabase.min.js"></script>
     <script src="js/audio.js"></script>
     <script src="js/leaderboard.js"></script> <!-- Load before game to expose initLeaderboardSave -->
     <script src="js/game.js"></script>
     <script src="js/pwa-handler.js"></script>
+    <script>
+        (function () {
+            const addr = ['info.michele.rosati', 'gmail.com'].join('@');
+            const emailEl = document.getElementById('privacyEmailLink');
+            if (emailEl) { emailEl.href = 'mailto:' + addr; emailEl.textContent = addr; }
+            const modal = document.getElementById('privacyModal');
+            const openM = () => { modal.style.display = 'flex'; };
+            const closeM = () => { modal.style.display = 'none'; };
+            document.getElementById('openPrivacyBtn').addEventListener('click', openM);
+            document.getElementById('closePrivacyBtn').addEventListener('click', closeM);
+            document.getElementById('closePrivacyIconBtn').addEventListener('click', closeM);
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeM(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.style.display === 'flex') closeM(); });
+            document.getElementById('resetLocalBtn').addEventListener('click', () => {
+                ['dunk_hs', 'dunk_muted', 'dunk_player_name', 'dunk_version'].forEach(k => localStorage.removeItem(k));
+                const best = document.getElementById('best');
+                if (best) best.textContent = 'Record: 0';
+                alert('Dati locali azzerati!');
+            });
+        })();
+    </script>
 
 </body>
 
