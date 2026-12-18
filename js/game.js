@@ -295,8 +295,11 @@ function startGame() {
     scoreEl.innerText = score;
     gameOverEl.classList.add('hidden');
     gameOverEl.classList.remove('active'); // Reset state
-    startBtn.parentElement.classList.remove('active'); // Fade out start screen
-    setTimeout(() => startBtn.parentElement.classList.add('hidden'), 500); // Hide after fade
+    const startScreenEl = document.getElementById('start-screen');
+    if (startScreenEl) {
+        startScreenEl.classList.remove('active'); // Fade out start screen
+        setTimeout(() => startScreenEl.classList.add('hidden'), 500); // Hide after fade
+    }
 
     isPaused = false;
     pauseOverlay.classList.add('hidden');
