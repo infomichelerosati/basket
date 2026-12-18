@@ -37,12 +37,34 @@
 
     <!-- Start Screen -->
     <div id="start-screen" class="fullscreen-overlay active">
-        <div class="overlay-title">DUNK SHOT<br>MASTER</div>
-        <button id="start-btn" class="overlay-btn">GIOCA</button>
-        <button id="open-leaderboard-btn" class="overlay-btn secondary-btn"
-            style="margin-top: 15px; font-size: 16px;">CLASSIFICA 🏆</button>
-        <button id="install-btn" class="install-btn">INSTALLA APP</button>
-        <button type="button" id="openPrivacyBtn" style="margin-top:14px;background:none;border:none;color:rgba(255,255,255,0.65);font-size:12px;text-decoration:underline;cursor:pointer;">Privacy &amp; Note Legali</button>
+        <div class="menu-card">
+            <div class="menu-emblem" aria-hidden="true">
+                <svg viewBox="0 0 96 96" width="76" height="76" fill="none">
+                    <defs>
+                        <radialGradient id="bballGrad" cx="35%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#fff3d1" />
+                            <stop offset="35%" stop-color="#ff9500" />
+                            <stop offset="100%" stop-color="#9a3412" />
+                        </radialGradient>
+                        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#00f2ff" />
+                            <stop offset="100%" stop-color="#ff2d75" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="48" cy="48" r="44" stroke="url(#ringGrad)" stroke-width="2" stroke-dasharray="6 4" opacity="0.65" />
+                    <circle cx="48" cy="44" r="24" fill="url(#bballGrad)" />
+                    <path d="M24 44 H72 M48 20 V68 M33 25 Q45 44 33 63 M63 25 Q51 44 63 63" stroke="#3b1600" stroke-width="2.4" stroke-linecap="round" opacity="0.7" />
+                    <ellipse cx="48" cy="73" rx="22" ry="5" stroke="#ff4500" stroke-width="3.5" />
+                </svg>
+            </div>
+            <div class="menu-badge">ARCADE EDITION</div>
+            <div class="overlay-title">DUNK SHOT<br>MASTER</div>
+            <button id="start-btn" class="overlay-btn">GIOCA ORA</button>
+            <button id="open-leaderboard-btn" class="overlay-btn secondary-btn"
+                style="margin-top: 12px; font-size: 15px;">CLASSIFICA 🏆</button>
+            <button id="install-btn" class="install-btn">INSTALLA APP</button>
+            <button type="button" id="openPrivacyBtn" style="margin-top:16px;background:none;border:none;color:rgba(255,255,255,0.65);font-size:12px;text-decoration:underline;cursor:pointer;display:block;width:100%;">Privacy &amp; Note Legali</button>
+        </div>
     </div>
 
     <!-- Game Over Screen -->
